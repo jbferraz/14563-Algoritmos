@@ -10,11 +10,25 @@ alunos.append("THOR")
 alunos.append("HULK")
 alunos.append("WOLVERINE")
 
+notasAlunos=[]
+notasAlunos.append([7,8,9]) #Notas do Thor
+notasAlunos.append([6,8,7]) #Notas do Hulk
+notasAlunos.append([5,6,9]) #Notas do Wolverine
+
 #funções
 def cadastrar():
     aluno = input("Digite o nome do aluno: ")
-    alunos.append(aluno.upper()) #upper() força que todas as letras fiquem maiusculas
+    if aluno.isalpha():
+        alunos.append(aluno.upper()) #upper() força que todas as letras fiquem maiuscula
+        notas = []
+        for i in range(3):
+            nota = float(input(f"Digite a {i+1}ª nota: ")) 
+            notas.append(nota) #add nota
 
+        notasAlunos.append(notas) #add notas do aluno a lista de notas geral de todos os alunos
+    else:
+        print("Era esperado um nome!")
+        
 def listar():
     if len(alunos)==0: #Se a lista estiver vazia mostra msg
         print("Alunos não cadastrados!")
@@ -22,6 +36,16 @@ def listar():
     else:
         for i in range(len(alunos)):
             print(f"{i+1}º - {alunos[i]}")
+            print(f"Notas: {notasAlunos[i]}")
+            # percorrendo todos vetores de notas separadamente
+            for j in range(3):
+                print(f"{j+1}ª nota: {notasAlunos[i][j]}")
+            media = sum(notasAlunos[i]) / 3
+            print(f"Sua média foi: {media:.2f}")
+            if media >= 7:
+                print("Situação: Aprovado")
+            else:
+                print("Situação: Reprovado")
 
 def ordenar():
     if len(alunos)==0: #Se a lista estiver vazia mostra msg
@@ -75,9 +99,9 @@ while (True): #Faz primeiro e testa depois
         print("Erro: opção inválida! Tente novamente!")
         continue
     #Verifica opções do menu
-    if op_menu > 4 and op_menu < 9 or op_menu > 9 or op_menu < 1:
-        print("Erro: opção de menu inválida! Tente novamente!")
-        continue
+    # if op_menu > 4 and op_menu < 9 or op_menu > 9 or op_menu < 1:
+    #     print("Erro: opção de menu inválida! Tente novamente!")
+    #     continue
 
     match op_menu: #em piseudocodigo seria o escolha
         case 1:
@@ -98,6 +122,8 @@ while (True): #Faz primeiro e testa depois
                 ordenar()
             else:
                 print("Opção inválida!")
+        case _:
+            print("Opção inválida. Tente novamente!") #tratamento de exceção, dica do Fabiano
 
     if op_menu != 9: #teste de repetição do while
         continue
